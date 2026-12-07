@@ -1,0 +1,6 @@
+{
+  "name": "TeaBerg — Indian Café & Franchise Brand",
+  "description": "Official web platform for TeaBerg, a modern Indian café brand offering handcrafted chai, specialty coffee, artisanal bites, and nationwide franchise opportunities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
