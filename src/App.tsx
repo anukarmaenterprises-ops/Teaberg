@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { MenuPage } from './pages/MenuPage';
@@ -12,13 +12,15 @@ import { PrivacyPolicyPage, TermsConditionsPage } from './pages/LegalPages';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { initAnalytics } from './utils/analytics';
 
+const Router = import.meta.env.BASE_URL === "/" ? BrowserRouter : HashRouter;
+
 export default function App() {
   useEffect(() => {
     initAnalytics();
   }, []);
 
   return (
-    <BrowserRouter>
+    <Router>
       <Layout>
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -34,6 +36,6 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Layout>
-    </BrowserRouter>
+    </Router>
   );
 }
